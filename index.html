@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PharmaCare · Beranda</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.13"></script>
+  <style type="text/tailwindcss">
+    @theme { --font-sans: Inter, system-ui, sans-serif; --color-hijau: #08765a; --color-gelap: #102d29; --color-muda: #eaf5ef; --color-garis: #dce8e1; }
+    @utility tombol { @apply inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-garis bg-white px-3.5 text-sm font-semibold text-hijau; }
+    @utility tombol-utama { @apply inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-hijau bg-hijau px-3.5 text-sm font-semibold text-white; }
+    @utility isian { @apply h-11 w-full rounded-lg border border-garis bg-white px-3 text-sm; }
+  </style>
+</head>
+<body class="text-slate-600">
+  <header class="mx-auto max-w-7xl px-6 flex h-18 items-center justify-between gap-3">
+    <a class="flex items-center gap-2.5 text-xl font-bold text-gelap" href="index.html"><span class="grid size-8 place-items-center rounded-lg bg-hijau"><img src="assets/plus-logo.svg" alt=""></span>PharmaCare</a>
+    <nav class="hidden gap-8 text-sm font-semibold sm:flex"><a class="text-hijau" href="index.html">Beranda</a><a class="" href="katalog.html">Katalog</a><a href="#layanan" data-layanan>Layanan</a></nav>
+    <a class="tombol" href="masuk.html"><img src="assets/right.svg" alt="">Masuk</a>
+  </header>
+  <main>
+    <section class="mx-auto max-w-7xl px-6">
+      <div class="grid overflow-hidden rounded-2xl bg-muda md:grid-cols-[4fr_3fr]">
+        <div class="p-8 md:p-10">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-hijau"><img src="assets/plus-label.svg" alt="">APOTEK DIGITAL</span>
+          <h1 class="mt-4 text-4xl font-bold text-gelap lg:text-5xl">Sehat lebih mudah,<br>mulai dari sini.</h1>
+          <p class="mt-4 max-w-md">Temukan obat, vitamin, dan kebutuhan kesehatan. Periksa ketersediaannya sebelum berkunjung.</p>
+          <div class="mt-5 flex flex-wrap gap-3"><a class="tombol-utama" href="katalog.html"><img src="assets/right-putih.svg" alt="">Jelajahi katalog</a><a class="tombol" href="#layanan" data-layanan>Lihat layanan</a></div>
+        </div>
+        <img class="h-full max-h-96 w-full object-cover" src="assets/hero.png" alt="Apoteker PharmaCare memegang kotak obat">
+      </div>
+    </section>
+    <section id="layanan" class="mx-auto max-w-7xl px-6 grid items-center gap-4 py-8 md:grid-cols-4"><div><small class="font-bold text-hijau">LAYANAN APOTEK</small><h2 class="text-2xl font-bold text-gelap">Kami siap membantu</h2></div><article class="flex items-center gap-3 rounded-xl bg-slate-50 p-4"><span class="rounded-lg bg-muda p-2"><img src="assets/shield.svg" alt=""></span><div><h3 class="text-sm font-bold text-gelap">Produk terdaftar</h3><p class="text-xs">Obat dan suplemen pilihan</p></div></article><article class="flex items-center gap-3 rounded-xl bg-slate-50 p-4"><span class="rounded-lg bg-muda p-2"><img src="assets/chat.svg" alt=""></span><div><h3 class="text-sm font-bold text-gelap">Informasi obat</h3><p class="text-xs">Tanya langsung ke apoteker</p></div></article><article class="flex items-center gap-3 rounded-xl bg-slate-50 p-4"><span class="rounded-lg bg-muda p-2"><img src="assets/clock.svg" alt=""></span><div><h3 class="text-sm font-bold text-gelap">Jam operasional</h3><p class="text-xs">Senin–Sabtu · 08.00–21.00</p></div></article></section>
+    <section id="produk" class="bg-slate-50 py-8"><div class="mx-auto max-w-7xl px-6">
+      <div class="mb-4 flex flex-wrap items-end justify-between gap-3"><div><small class="font-bold text-hijau">PILIHAN APOTEK</small><h2 class="text-2xl font-bold text-gelap">Produk pilihan &amp; promo</h2></div>
+        <div class="flex gap-2"><a class="tombol" href="katalog.html">Lihat semua</a><button class="tombol" aria-label="Sebelumnya"><img src="assets/left.svg" alt=""></button><button class="tombol" aria-label="Berikutnya"><img src="assets/right.svg" alt=""></button></div>
+      </div>
+      <div id="produk-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+      <div class="mt-4 flex flex-wrap justify-between gap-2 text-xs"><b id="halaman" class="text-hijau">01 / 02</b><span>Promo Vitamin C: Rp28.000 dari Rp33.000 · selama persediaan masih ada.</span></div>
+    </div></section>
+  </main>
+  <footer class="bg-gelap py-10 text-sm text-emerald-50">
+    <div class="mx-auto max-w-7xl px-6 flex flex-wrap justify-between gap-6"><div><b class="text-lg">PharmaCare</b><p>Sistem Manajemen Apotek</p></div><div><b>Bantuan &amp; informasi</b><p>halo@pharmacare.id · (021) 555 0182</p></div><p>© 2026 PharmaCare</p></div>
+  </footer>
+  <dialog id="dialog" class="m-auto w-[min(92vw,30rem)] rounded-2xl p-6 text-slate-600 backdrop:bg-black/50">
+    <h2 id="dialog-judul" class="mb-3 text-xl font-bold text-gelap"></h2>
+    <div id="dialog-isi" class="space-y-2 text-sm"></div>
+    <form method="dialog" class="mt-4"><button class="tombol">Tutup</button></form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>

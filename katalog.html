@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PharmaCare · Katalog</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.13"></script>
+  <style type="text/tailwindcss">
+    @theme { --font-sans: Inter, system-ui, sans-serif; --color-hijau: #08765a; --color-gelap: #102d29; --color-muda: #eaf5ef; --color-garis: #dce8e1; }
+    @utility tombol { @apply inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-garis bg-white px-3.5 text-sm font-semibold text-hijau; }
+    @utility tombol-utama { @apply inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-hijau bg-hijau px-3.5 text-sm font-semibold text-white; }
+    @utility isian { @apply h-11 w-full rounded-lg border border-garis bg-white px-3 text-sm; }
+  </style>
+</head>
+<body class="text-slate-600">
+  <header class="mx-auto max-w-7xl px-6 flex h-18 items-center justify-between gap-3">
+    <a class="flex items-center gap-2.5 text-xl font-bold text-gelap" href="index.html"><span class="grid size-8 place-items-center rounded-lg bg-hijau"><img src="assets/plus-logo.svg" alt=""></span>PharmaCare</a>
+    <nav class="hidden gap-8 text-sm font-semibold sm:flex"><a class="" href="index.html">Beranda</a><a class="text-hijau" href="katalog.html">Katalog</a><a href="#" data-layanan>Layanan</a></nav>
+    <a class="tombol" href="masuk.html"><img src="assets/right.svg" alt="">Masuk</a>
+  </header>
+  <main>
+    <section class="bg-muda py-8"><div class="mx-auto max-w-7xl px-6">
+      <p class="text-xs"><a href="index.html">Beranda</a> › Katalog produk</p>
+      <h1 class="mt-2 text-3xl font-bold text-gelap">Katalog produk</h1>
+      <p>Temukan kebutuhan kesehatan berdasarkan nama atau kategori.</p>
+      <form id="cari" class="mt-4 flex flex-wrap gap-2" role="search">
+        <input id="kata" type="search" class="isian min-w-52 flex-1" placeholder="Cari obat atau produk…" aria-label="Cari produk">
+        <button class="tombol-utama h-11">Cari</button>
+        <select id="kategori" class="tombol h-11" aria-label="Kategori"><option value="">Semua kategori</option><option>Obat bebas</option><option>Vitamin &amp; suplemen</option><option>Perawatan luka</option></select>
+      </form>
+    </div></section>
+    <section class="mx-auto max-w-7xl px-6 py-6">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-2"><b id="jumlah"></b><div class="flex flex-wrap gap-2"><button type="button" id="buka-keranjang" class="tombol-utama">Keranjang (0)</button><select id="urut" class="tombol" aria-label="Urutkan"><option value="">Urutkan: rekomendasi</option><option value="murah">Harga terendah</option><option value="mahal">Harga tertinggi</option><option value="nama">Nama A–Z</option></select></div></div>
+      <div id="produk-grid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <p class="mt-4 text-xs">Harga dan ketersediaan dapat berubah. Hubungi apotek untuk informasi terbaru.</p>
+    </section>
+  </main>
+  <footer class="bg-gelap py-10 text-sm text-emerald-50">
+    <div class="mx-auto max-w-7xl px-6 flex flex-wrap justify-between gap-6"><div><b class="text-lg">PharmaCare</b><p>Sistem Manajemen Apotek</p></div><div><b>Bantuan &amp; informasi</b><p>halo@pharmacare.id · (021) 555 0182</p></div><p>© 2026 PharmaCare</p></div>
+  </footer>
+  <dialog id="dialog" class="m-auto w-[min(92vw,30rem)] rounded-2xl p-6 text-slate-600 backdrop:bg-black/50">
+    <h2 id="dialog-judul" class="mb-3 text-xl font-bold text-gelap"></h2>
+    <div id="dialog-isi" class="space-y-2 text-sm"></div>
+    <form method="dialog" class="mt-4"><button class="tombol">Tutup</button></form>
+  </dialog>
+  <dialog id="keranjang" class="m-auto w-[min(92vw,30rem)] rounded-2xl p-6 text-slate-600 backdrop:bg-black/50">
+    <h2 class="mb-3 text-xl font-bold text-gelap">Keranjang pesanan</h2>
+    <div id="isi-keranjang" class="space-y-3 text-sm"></div>
+    <form id="form-pesan" class="mt-4 space-y-2">
+      <input class="isian" name="nama" required placeholder="Nama pemesan">
+      <input class="isian" name="hp" type="tel" required placeholder="Nomor HP">
+      <select class="isian" name="cara" id="cara"><option>Ambil di apotek</option><option>Diantar</option></select>
+      <input class="isian" name="alamat" placeholder="Alamat (jika diantar)">
+      <button class="tombol-utama">Pesan lewat WhatsApp</button> <button type="button" class="tombol" id="tutup-keranjang">Tutup</button>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>

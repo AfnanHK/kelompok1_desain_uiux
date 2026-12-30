@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PharmaCare · Dashboard admin</title>
+  <script>if (!sessionStorage.getItem("masuk")) location.replace("masuk.html");</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2.0/dist/css/adminlte.min.css">
+  <style>
+  body,h1,h2,h3{font-family:Inter,system-ui,sans-serif}
+  .content-wrapper{background:#f3f7f5}
+  .main-sidebar{background:#10392f!important;box-shadow:none!important}
+  .nav-sidebar .nav-link{border-radius:9px}
+  .nav-sidebar .nav-link.active{background:#245b4c!important;color:#fff!important}
+  .nav-header{font-size:11px!important;font-weight:700}
+  .card{border:1px solid #dfe9e3;border-radius:12px;box-shadow:none}
+  .card-header{background:#fff;border-color:#e6eee9}
+  .table thead th{background:#eaf3ee;border:0;font-size:13px}
+  .table td{vertical-align:middle}
+  .btn{border-radius:8px}
+  .btn-success,.page-item.active .page-link{background:#08765a;border-color:#08765a}
+  .page-link{color:#08765a}
+  .label-hijau{color:#08765a;font-size:12px;font-weight:700}
+  .stat b{font-size:28px;color:#102d29}
+  .ik{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:#e3f3ec;color:#08765a}
+  .ik.biru{background:#e6f0fb;color:#2563a8}.ik.kuning{background:#fdf0dc;color:#a8621a}
+  .logo-kotak{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#bfe5d5;color:#10392f}
+</style>
+</head>
+<body class="hold-transition sidebar-mini layout-fixed">
+<div class="wrapper">
+  <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+    <ul class="navbar-nav"><li class="nav-item"><a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a></li></ul>
+    <span class="ml-2"><b style="color:#08765a">PharmaCare</b> / <span id="jejak">Ringkasan</span></span><span class="ml-auto text-muted"><i class="far fa-calendar mr-1"></i>Sabtu, 12 Des 2026</span>
+  </nav>
+  <aside class="main-sidebar sidebar-dark-teal elevation-4">
+    <a href="dashboard.html" class="brand-link"><span class="logo-kotak mx-2"><i class="fas fa-plus"></i></span><span class="brand-text font-weight-bold">PharmaCare</span></a>
+    <div class="sidebar">
+      <div class="user-panel mt-3 pb-3 mb-3 d-flex"><div class="info"><span class="d-block text-white">Nadia Putri · Admin</span></div></div>
+      <nav><ul class="nav nav-pills nav-sidebar flex-column"><li class="nav-header">WORKSPACE</li><li class="nav-item"><a href="#" class="nav-link active" data-hal="Ringkasan"><i class="nav-icon fas fa-th-large"></i><p>Ringkasan</p></a></li><li class="nav-header">MASTER DATA</li><li class="nav-item"><a href="#" class="nav-link" data-hal="Data obat"><i class="nav-icon fas fa-pills"></i><p>Data obat</p></a></li><li class="nav-item"><a href="#" class="nav-link" data-hal="Kategori obat"><i class="nav-icon fas fa-tags"></i><p>Kategori obat</p></a></li><li class="nav-item"><a href="#" class="nav-link" data-hal="Supplier"><i class="nav-icon fas fa-truck"></i><p>Supplier</p></a></li><li class="nav-header">OPERASIONAL</li><li class="nav-item"><a href="#" class="nav-link" data-hal="Transaksi"><i class="nav-icon fas fa-receipt"></i><p>Transaksi</p></a></li><li class="nav-item"><a href="#" class="nav-link" data-hal="Persediaan stok"><i class="nav-icon fas fa-boxes"></i><p>Persediaan stok</p></a></li><li class="nav-item"><a href="masuk.html" class="nav-link" id="keluar"><i class="nav-icon fas fa-sign-out-alt"></i><p>Keluar</p></a></li></ul></nav>
+    </div>
+  </aside>
+  <div class="content-wrapper">
+    <div class="content-header"><div class="container-fluid d-flex flex-wrap justify-content-between align-items-center">
+      <div><span class="label-hijau" id="label">RINGKASAN OPERASIONAL</span><h1 class="m-0 font-weight-bold" id="judul">Dashboard admin</h1><p class="text-muted mb-0" id="ket">Selamat datang, Nadia. Pantau penjualan dan persediaan apotek Anda.</p></div>
+      <button class="btn btn-success" id="aksi"></button>
+    </div></div>
+    <section class="content"><div class="container-fluid">
+      <div id="ringkasan">
+        <div class="row"><div class="col-lg-3 col-sm-6"><div class="card stat"><div class="card-body"><div class="d-flex justify-content-between">Total obat aktif<span class="ik "><i class="fas fa-pills"></i></span></div><b id="n-obat"></b><div class="small text-muted">Sesuai Data obat</div></div></div></div><div class="col-lg-3 col-sm-6"><div class="card stat"><div class="card-body"><div class="d-flex justify-content-between">Transaksi hari ini<span class="ik biru"><i class="fas fa-receipt"></i></span></div><b >36</b><div class="small text-muted">+8 dari kemarin</div></div></div></div><div class="col-lg-3 col-sm-6"><div class="card stat"><div class="card-body"><div class="d-flex justify-content-between">Penjualan 7 hari<span class="ik "><i class="fas fa-chart-line"></i></span></div><b >Rp8.450.000</b><div class="small text-muted">Periode 6–12 Desember</div></div></div></div><div class="col-lg-3 col-sm-6"><div class="card stat"><div class="card-body"><div class="d-flex justify-content-between">Stok menipis<span class="ik kuning"><i class="fas fa-exclamation-triangle"></i></span></div><b id="n-menipis"></b><div class="small text-muted">Perlu tindakan</div></div></div></div></div>
+        <div class="row">
+          <div class="col-lg-8"><div class="card"><div class="card-header"><h3 class="card-title">Grafik penjualan 6–12 Des 2026</h3></div><div class="card-body"><canvas id="grafik" height="110"></canvas></div></div></div>
+          <div class="col-lg-4"><div class="card"><div class="card-header"><h3 class="card-title">Stok menipis</h3></div><ul class="list-group list-group-flush" id="menipis"></ul></div></div>
+        </div>
+      <div class="card"><div class="card-header"><h3 class="card-title">Aktivitas terbaru</h3><button class="btn btn-sm btn-outline-success float-right" data-hal="Transaksi">Lihat transaksi</button></div><ul class="list-group list-group-flush"><li class="list-group-item d-flex align-items-center"><span class="ik  mr-3"><i class="fas fa-receipt"></i></span><div><b>Transaksi TRX-261212-036 selesai</b><div class="small text-muted">Penjualan di kasir 01 · Rp76.000</div></div><span class="ml-auto small text-muted">14.12</span></li><li class="list-group-item d-flex align-items-center"><span class="ik  mr-3"><i class="fas fa-box"></i></span><div><b>Stok Vitamin C diperbarui</b><div class="small text-muted">+30 botol · diterima dari PT Sehat Sentosa</div></div><span class="ml-auto small text-muted">13.28</span></li><li class="list-group-item d-flex align-items-center"><span class="ik kuning mr-3"><i class="fas fa-exclamation-triangle"></i></span><div><b>Persediaan Oralit di bawah minimum</b><div class="small text-muted">8 sachet tersisa · minimum 15 sachet</div></div><span class="ml-auto small text-muted">11.46</span></li></ul></div>
+      </div>
+      <div id="kelola" hidden></div>
+    </div></section>
+  </div>
+</div>
+<div class="modal fade" id="modal" tabindex="-1"><div class="modal-dialog"><div class="modal-content" id="isi-modal"></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2.0/dist/js/adminlte.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

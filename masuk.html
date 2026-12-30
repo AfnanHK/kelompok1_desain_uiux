@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PharmaCare · Masuk</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.13"></script>
+  <style type="text/tailwindcss">
+    @theme { --font-sans: Inter, system-ui, sans-serif; --color-hijau: #08765a; --color-gelap: #102d29; --color-muda: #eaf5ef; --color-garis: #dce8e1; }
+    @utility tombol { @apply inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-garis bg-white px-3.5 text-sm font-semibold text-hijau; }
+    @utility tombol-utama { @apply inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-hijau bg-hijau px-3.5 text-sm font-semibold text-white; }
+    @utility isian { @apply h-11 w-full rounded-lg border border-garis bg-white px-3 text-sm; }
+  </style>
+</head>
+<body class="flex min-h-screen flex-col text-slate-600 md:flex-row">
+  <aside class="flex flex-col justify-between gap-6 bg-gelap p-10 text-emerald-50 md:w-1/2">
+    <a class="flex items-center gap-2.5 text-xl font-bold" href="index.html"><span class="grid size-9 place-items-center rounded-lg bg-white"><img src="assets/plus-merek.svg" alt=""></span>PharmaCare</a>
+    <div><span class="text-xs font-bold text-emerald-300">SISTEM MANAJEMEN APOTEK</span><h1 class="mt-2 text-4xl font-bold">Kelola apotek<br>dengan lebih rapi.</h1><p class="mt-3">Satu ruang kerja untuk mengelola data obat, transaksi, dan persediaan setiap hari.</p></div>
+    <img class="hidden max-h-72 rounded-2xl object-cover md:block" src="assets/hero.png" alt="Apoteker PharmaCare">
+    <small>© 2026 PharmaCare</small>
+  </aside>
+  <main class="grid flex-1 place-items-center p-6">
+    <form id="form-masuk" class="w-full max-w-sm space-y-4">
+      <a class="inline-flex items-center gap-2 text-sm text-hijau" href="index.html"><img src="assets/back.svg" alt="">Kembali ke beranda</a>
+      <div><h2 class="text-2xl font-bold text-gelap">Masuk ke PharmaCare</h2><p class="text-sm">Masuk untuk mengakses panel admin apotek.</p></div>
+      <label class="block text-sm font-semibold">Username<input class="isian mt-1" name="username" required autocomplete="username" placeholder="Masukkan username"></label>
+      <label class="block text-sm font-semibold">Kata sandi<input class="isian mt-1" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi"></label>
+      <div class="flex items-center justify-between text-xs"><span>Akses khusus tim apotek</span><button type="button" id="lupa" class="cursor-pointer font-semibold text-hijau">Lupa kata sandi?</button></div>
+      <button class="tombol-utama w-full"><img src="assets/right-masuk.svg" alt="">Masuk</button>
+      <p id="pesan" role="status" class="text-sm">Gunakan akun admin apotek yang telah diberikan.</p>
+    </form>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
