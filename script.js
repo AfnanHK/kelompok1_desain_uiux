@@ -116,7 +116,7 @@ if ($("#cari")) saring();
 else if (grid) tampilkan();
 
 // Keranjang dan pemesanan
-const NOMOR_WA = "62XXXXXXXXXXX"; // GANTI dengan nomor WhatsApp apotek
+const NOMOR_WA = "6283122036966"; // GANTI dengan nomor WhatsApp apotek
 const keranjang = {};
 const rupiah = (n) => "Rp" + n.toLocaleString("id-ID");
 const total = () => Object.entries(keranjang).reduce((t, [i, n]) => t + angka(PRODUK[i]) * n, 0);
