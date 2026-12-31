@@ -1,6 +1,6 @@
 # PharmaCare · Sistem Informasi Manajemen Apotek
 
-Prototype web DHTML untuk tugas akhir Desain UI/UX, STT Terpadu Nurul Fikri (Kelompok 1).
+Prototype web untuk tugas akhir Desain UI/UX, STT Terpadu Nurul Fikri (Kelompok 1).
 
 ## Fitur
 
@@ -26,25 +26,14 @@ HTML5, CSS3, JavaScript, Tailwind CSS 4 (frontend), AdminLTE 3.2 dengan Bootstra
    - Username: `Kelompok1`
    - Kata sandi: `Desainuiux`
 
-## Struktur
-| File | Isi |
-|---|---|
-| `index.html` | Beranda |
-| `katalog.html` | Katalog produk dan keranjang |
-| `masuk.html` | Login |
-| `dashboard.html` | Panel admin |
-| `script.js` | Logika frontend |
-| `admin.js` | Logika admin (CRUD, pencarian) |
-| `assets/` | Gambar dan ikon |
-
 ## Catatan
 Ini prototype: data admin disimpan di `localStorage` browser, login hanya dicek di JavaScript, dan data admin belum terhubung dengan katalog. Jangan dipakai untuk data asli.
 
-## Tautan
-- Desain Figma: _isi link_
-- Video panduan: _isi link_
-
 ## Anggota Kelompok 1
-| Nama | NIM | Kontribusi |
-|---|---|---|
-| _nama_ | _NIM_ | _bagian yang dikerjakan_ |
+| NIM | Nama |
+|---|---|
+| 0110226105 | ABDULLAH MUHAMMAD ASH SHIDDIQ | 
+| 0110226144 | ABI BAKRIN LUBIS |
+| 0110226169 | ABWAN KURNIA HARAHAP |
+| 0110226179 | ADAM PANDHITA |
+| 0110226168 | AFNAN HANIF KHOIRUDDIN |
